@@ -136,7 +136,7 @@ export class FosterAgent {
       reply = offlineReply(text);   // no server (local preview) or network trouble
     }
     thinking.remove();
-    this.status.textContent = source === 'claude' ? 'Powered by Claude' : 'Offline brain (deploy with an API key for the full Foster)';
+    this.status.textContent = source === 'claude' ? 'Powered by Claude' : 'Offline brain';
     this.history.push({ role: 'user', text }, { role: 'assistant', text: `${reply.vocal} [${reply.gesture}, ${reply.action}${reply.place !== 'none' ? ` → ${reply.place}` : ''}]` });
     this.history = this.history.slice(-12);
     this.busy = false;
