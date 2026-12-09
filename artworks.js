@@ -23,6 +23,7 @@ export const ARTIST = {
 // e.g. src: 'art/sunset.jpg' or src: 'art/animation.mp4' (videos loop silently in the frame).
 // Leave src empty to show a generated placeholder.
 // Code sketches (Processing ported to p5.js) live in /sketches: set src: 'sketches/name.js' and they run live in the frame.
+// `cover` is the still image the Work grid below the studio shows for a sketch (e.g. 'art/covers/name.jpg').
 // The FIRST artwork is the big featured piece under your neon sign.
 // Up to 16 more fill the salon-style flash wall around it.
 export const ARTWORKS = [
@@ -31,63 +32,63 @@ export const ARTWORKS = [
     year: 2026,
     medium: 'Processing · interactive data expression',
     description: 'A responsive patient environment for hospital rooms. Five sliders for heart rate, oxygen, breathing, pain and mood reshape a mountain, beach or rainforest scene, from the weather and water to the wildlife and sound. Click the frame to open it and move the sliders.',
-    src: 'sketches/portal.js',   // live code sketch: the frame tours the scenes; click to open the app
+    src: 'sketches/portal.js', cover: 'art/covers/portal.jpg',   // live code sketch: the frame tours the scenes; click to open the app
   },
   {
     title: 'Yo-Yo Tricks',
     year: 2025,
     medium: 'Processing · 3D (P3D)',
     description: 'Two yo-yos on strings, one doing loop-the-loop and one going around the world, in a slowly turning 3D scene built from classes.',
-    src: 'sketches/yoyo.js',   // live code sketch
+    src: 'sketches/yoyo.js', cover: 'art/covers/yoyo.jpg',   // live code sketch
   },
   {
     title: 'Snowy Mountain Yeti',
     year: 2025,
     medium: 'Processing · weather scene',
     description: 'A layered snow-mountain landscape with a yeti, and 300 snowflakes falling through the night.',
-    src: 'sketches/weather.js',   // live code sketch
+    src: 'sketches/weather.js', cover: 'art/covers/weather.jpg',   // live code sketch
   },
   {
     title: 'Gumball Machine',
     year: 2025,
     medium: 'Processing · particle system',
     description: 'A particle system of 100 gumballs bouncing inside a glass dome, coded in Processing. Click the frame to shake it.',
-    src: 'sketches/gumball.js',   // live code sketch: runs in the frame
+    src: 'sketches/gumball.js', cover: 'art/covers/gumball.jpg',   // live code sketch: runs in the frame
   },
   {
     title: 'Chromaphone',
     year: 2026,
     medium: 'Processing · webcam color scanner & music app',
     description: 'Scan colors with your camera and hear them as notes, turn images into chords, and build songs from your palette. Click the frame to open it and play.',
-    src: 'sketches/chromaphone.js',   // live app: opens full-size when clicked
+    src: 'sketches/chromaphone.js', cover: 'art/covers/chromaphone.jpg',   // live app: opens full-size when clicked
   },
   {
     title: 'Barn on the Brain',
     year: 2025,
     medium: 'Processing · midterm',
     description: 'A sheep with a barn on its mind, spinning slowly inside its thought bubble.',
-    src: 'sketches/sheep.js',   // live code sketch
+    src: 'sketches/sheep.js', cover: 'art/covers/sheep.jpg',   // live code sketch
   },
   {
     title: 'Josef Albers Generator',
     year: 2025,
     medium: 'Processing · generative',
     description: 'Nested squares in the spirit of Josef Albers. The colors and corners are random, so every visit gets a new composition.',
-    src: 'sketches/albers.js',   // live code sketch
+    src: 'sketches/albers.js', cover: 'art/covers/albers.jpg',   // live code sketch
   },
   {
     title: 'ColorBlind+',
     year: 2026,
     medium: 'Processing · webcam accessibility tool',
     description: 'A smart-camera prototype that helps colorblind fans follow sports, with contrast, red–green, blue–yellow, low-vision and outline modes side by side with the original. Click the frame to open it.',
-    src: 'sketches/colorblind.js',   // live app: opens full-size when clicked
+    src: 'sketches/colorblind.js', cover: 'art/covers/colorblind.jpg',   // live app: opens full-size when clicked
   },
   {
     title: 'Self-Portrait',
     year: 2025,
     medium: 'Processing · shapes & color',
     description: 'A self-portrait built entirely from code: rectangles, ellipses and arcs in a hand-picked palette, from the glasses and earrings to the necklace.',
-    src: 'sketches/selfportrait.js',   // live code sketch
+    src: 'sketches/selfportrait.js', cover: 'art/covers/selfportrait.jpg',   // live code sketch
   },
 ];
 
@@ -164,11 +165,11 @@ export const SCREENS = [
     src: 'videos/reel.MOV',   // loops silently when a visitor clicks the red button on the TV
   },
   {
-    title: 'Digital Design',
+    title: 'Austin Sol 2025 Graphics',
     year: 2025,
-    medium: 'Branding / UI',
-    description: 'Websites, brand systems, social graphics: your digital projects.',
-    src: '',
+    medium: 'Sports social graphics',
+    description: 'Roster, gameday and promo graphics for the Austin Sol 2025 season. More of them are on the photo booth in the studio.',
+    src: 'art/photobooth/sol-roster-2025.png',
   },
 ];
 

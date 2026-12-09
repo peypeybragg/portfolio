@@ -31,7 +31,9 @@ for (const item of items) {
   } else {
     media = document.createElement('img');
     // Apparel `src` is the print graphic, so the grid shows the garment mockup instead.
-    media.src = item.cat === 'apparel' || !item.src ? item.fallback() : item.src;
+    // Code sketches can't be an <img>: they show their `cover` still instead.
+    const still = /\.js$/i.test(item.src || '') ? item.cover : item.src;
+    media.src = item.cat === 'apparel' || !still ? item.fallback() : still;
     media.alt = item.title;
     media.loading = 'lazy';
     media.onerror = () => { media.onerror = null; media.src = item.fallback(); };
