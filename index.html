@@ -1,0 +1,343 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Portfolio</title>
+  <meta name="description" content="Peyton Bragg: creative designer blending design, technology and storytelling. Apparel, sports media, branding and creative tech, in a walkable 3D studio.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bungee&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=Yellowtail&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+
+  <header class="site-header">
+    <a href="#gallery" class="logo" data-artist="name">Your Name</a>
+    <nav>
+      <a href="#work">Work</a>
+      <a href="#about">About</a>
+      <a href="#experience">Experience</a>
+      <a href="#contact">Contact</a>
+      <a href="resume/Peyton-Bragg-Resume.pdf" target="_blank" rel="noopener" class="nav-resume">Résumé</a>
+    </nav>
+  </header>
+
+  <!-- ───────── 3D GALLERY ───────── -->
+  <section id="gallery" class="gallery">
+    <canvas id="gallery-canvas"></canvas>
+
+    <div class="gallery-overlay">
+      <p class="eyebrow" data-artist="tagline">Digital artist</p>
+      <h1 data-artist="name">Your Name</h1>
+      <button id="enter-btn" class="btn">Step inside the studio</button>
+      <p class="hint desktop-only">W A S D to walk · mouse to look · Shift to run · Esc shows the cursor (Esc again to leave) · M for mouse-look<br>Click or press E on the work, games and TV · F for fetch · <strong>T to talk to Foster</strong></p>
+      <p class="hint touch-only">Joystick to walk · drag to look around · tap Throw to play fetch · tap Talk to chat with Foster</p>
+    </div>
+
+    <a href="#work" class="scroll-cue" aria-label="Scroll down">
+      <span>Scroll</span>
+      <svg width="14" height="20" viewBox="0 0 14 20" fill="none"><path d="M7 1v17m0 0l-6-6m6 6l6-6" stroke="currentColor" stroke-width="1.5"/></svg>
+    </a>
+
+    <div class="crosshair"></div>
+    <div id="art-info" class="art-info">
+      <h3></h3>
+      <div class="meta"></div>
+      <p></p>
+      <button class="action" hidden></button>
+    </div>
+    <div id="jukebox-panel" class="jukebox-panel" hidden>
+      <div class="jb-head"><span class="jb-title">Jukebox</span><span class="jb-hint"></span></div>
+      <ol class="jb-list"></ol>
+    </div>
+    <div id="now-playing" class="now-playing" hidden>
+      <span class="np-eq"><i></i><i></i><i></i></span>
+      <span class="np-title"></span>
+      <button class="np-stop" aria-label="Stop music">■</button>
+    </div>
+    <div id="sketch-app" class="sketch-app" hidden>
+      <div class="sa-bar"><strong class="sa-title"></strong><span class="sa-hint"></span><button class="sa-close">Close</button></div>
+      <div class="sa-stage"></div>
+    </div>
+    <div id="pool" class="pool-game" hidden>
+      <canvas></canvas>
+      <div class="pool-buttons">
+        <button class="pool-mode">2 players</button>
+        <button class="pool-new">New game</button>
+        <button class="pool-close">Close</button>
+      </div>
+      <p class="pool-help">Drag on the table to aim (← → or scroll to fine-tune) · pull the power bar down and release to shoot (or hold Space) · set spin on the white ball · Q to quit</p>
+    </div>
+    <div id="pinball" class="pinball" hidden>
+      <div class="pb-frame">
+        <div class="pb-hud">
+          <span class="pb-title"></span>
+          <span>Score <b class="pb-score">0</b></span>
+          <span>Ball <b class="pb-ball">1</b>/3</span>
+          <span>Best <b class="pb-best">0</b></span>
+        </div>
+        <canvas></canvas>
+        <p class="pb-msg"></p>
+        <p class="pb-help">Flippers: ← / A and → / L (flippers also change the lit lanes) · hold Space to launch · Q to quit</p>
+        <div class="pb-touch">
+          <button data-f="left" aria-label="Left flipper">◀</button>
+          <button data-f="launch">Launch</button>
+          <button data-f="right" aria-label="Right flipper">▶</button>
+        </div>
+        <button class="pb-close">Close</button>
+      </div>
+    </div>
+    <div id="joystick" class="joystick"><div class="stick"></div></div>
+    <button id="exit-btn" class="exit-btn">Exit</button>
+    <button id="throw-btn" class="throw-btn">Throw ball</button>
+    <button id="talk-btn" class="talk-btn">🐾 Talk to Foster</button>
+    <button id="look-btn" class="look-btn">🖱 Mouse-look (M)</button>
+    <div id="cursor-hint" class="cursor-hint" hidden>Cursor mode: click things directly, drag to look around · press <b>M</b> for mouse-look · <b>Exit</b> to leave</div>
+    <div id="foster-bubble" class="foster-bubble" hidden></div>
+    <div id="foster-hint" class="foster-hint" hidden></div>
+    <div id="foster-chat" class="foster-chat" hidden>
+      <div class="fc-head">
+        <div>
+          <span class="fc-title">Foster</span>
+          <span class="fc-sub">Tour guide · speaks fluent dog</span>
+        </div>
+        <button class="fc-close" aria-label="Close chat">×</button>
+      </div>
+      <div class="fc-log" aria-live="polite"></div>
+      <div class="fc-chips">
+        <button type="button" data-say="Give me a tour!">Give me a tour</button>
+        <button type="button" data-say="Where can I see the art?">Where's the art?</button>
+        <button type="button" data-say="Where's the jukebox?">Jukebox?</button>
+        <button type="button" data-say="Want to play with your rope?">Play tug</button>
+        <button type="button" data-say="Who's a good boy?">Good boy?</button>
+      </div>
+      <form class="fc-form">
+        <input class="fc-input" type="text" maxlength="300" placeholder="Ask Foster something…" autocomplete="off">
+        <button type="submit">Send</button>
+      </form>
+      <p class="fc-status"></p>
+    </div>
+  </section>
+
+  <!-- ───────── STATIC PAGE ───────── -->
+  <main>
+    <section id="work" class="section">
+      <div class="section-head">
+        <div>
+          <h2>Selected work</h2>
+          <p>Everything from the studio: art, apparel and digital design.</p>
+        </div>
+        <div class="filters" role="group" aria-label="Filter work">
+          <button data-filter="all" aria-pressed="true">All</button>
+          <button data-filter="art" aria-pressed="false">Art</button>
+          <button data-filter="apparel" aria-pressed="false">Apparel</button>
+          <button data-filter="digital" aria-pressed="false">Digital</button>
+        </div>
+      </div>
+      <div class="categories" role="group" aria-label="What I make">
+        <button class="category" data-cat-filter="apparel" type="button">
+          <img src="images/categories/apparel.png" alt="" width="181" height="253">
+          <span>Apparel Design</span>
+        </button>
+        <button class="category" data-cat-filter="art" type="button">
+          <img src="images/categories/illustrative.png" alt="" width="217" height="150">
+          <span>Illustrative Design</span>
+        </button>
+        <button class="category" data-cat-filter="digital" type="button">
+          <img src="images/categories/professional.png" alt="" width="159" height="225">
+          <span>Professional Work</span>
+        </button>
+      </div>
+      <div id="work-grid" class="work-grid"></div>
+    </section>
+
+    <section id="about" class="section about">
+      <div class="about-photo">
+        <!-- A Polaroid taped to the wall. Click (or tap) it and it swings. Photo: about.jpeg -->
+        <button class="polaroid" type="button" aria-label="Photo of Peyton Bragg. Click to give it a swing">
+          <span class="tape" aria-hidden="true"></span>
+          <img src="about.jpeg" alt="Peyton Bragg smiling in big glasses and a bolo tie">
+          <span class="polaroid-caption">hi, it's me!</span>
+        </button>
+      </div>
+      <div class="about-text">
+        <h2>About me</h2>
+        <p class="lead">
+          <span class="script">hey, I'm</span> <span data-artist="name">Your Name</span>,
+          a creative who blends design, technology and storytelling.
+        </p>
+        <p>
+          I'm a creative marketing professional with experience in sports media, branding, and
+          emerging tech like AI and virtual reality. I love roles that merge artistic vision with
+          innovation, and pushing the boundaries of what creative technology can do.
+        </p>
+        <p>
+          I'm currently earning my MA in Creative Technology at Southern Methodist University,
+          after graduating cum laude from Texas State University with a BS in Digital Media
+          Innovation and a minor in Pop Culture. Since 2021 I've run River Rat Design Co.,
+          designing original apparel from recycled materials.
+        </p>
+        <div class="about-actions">
+          <a class="btn" href="resume/Peyton-Bragg-Resume.pdf" target="_blank" rel="noopener">View my résumé</a>
+          <a class="btn btn-ghost" href="resume/Peyton-Bragg-Resume.pdf" download>Download PDF</a>
+        </div>
+        <h3 class="tags-title">Skills</h3>
+        <ul class="tags">
+          <li>Adobe Software</li>
+          <li>Brand Identity Development</li>
+          <li>Creative Collaboration</li>
+          <li>HTML</li>
+          <li>CSS</li>
+          <li>Product Marketing</li>
+          <li>Social Media Analytics</li>
+          <li>Sports Marketing</li>
+          <li>VR Environment Design</li>
+          <li>Unity</li>
+          <li>Blender</li>
+          <li>ASL (Intermediate)</li>
+        </ul>
+        <h3 class="tags-title">Off the clock</h3>
+        <ul class="tags tags-fun">
+          <li>The Olympics</li>
+          <li>Hockey</li>
+          <li>Women's sports</li>
+          <li>Upcycling clothing</li>
+          <li>Metal smithing</li>
+          <li>Pool</li>
+          <li>Pinball</li>
+          <li>Western art</li>
+          <li>Plants</li>
+          <li>My black Lab, Foster</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="experience" class="section experience">
+      <div class="section-head">
+        <div>
+          <h2>Experience</h2>
+          <p>Sports media, apparel, branding and creative tech.</p>
+        </div>
+        <a class="btn btn-ghost" href="resume/Peyton-Bragg-Resume.pdf" target="_blank" rel="noopener">Full résumé (PDF)</a>
+      </div>
+      <div class="exp-grid">
+        <ol class="timeline">
+          <li class="job">
+            <div class="job-head">
+              <div><h3>AW Chang Corporation</h3><p class="job-role">Freelance Designer for FE</p></div>
+              <span class="job-dates">Jun 2025 – Present</span>
+            </div>
+            <ul><li>Designed unique sports apparel graphics for print production</li><li>Supported creative development for upcoming NHL athleisure drops</li></ul>
+          </li>
+          <li class="job">
+            <div class="job-head">
+              <div><h3>River Rat Design Co.</h3><p class="job-role">Creative Designer</p></div>
+              <span class="job-dates">Oct 2021 – Present</span>
+            </div>
+            <ul><li>Designed and produced original apparel using recycled materials</li><li>Managed branding, marketing campaigns, and local market presence</li></ul>
+          </li>
+          <li class="job">
+            <div class="job-head">
+              <div><h3>WHP Global</h3><p class="job-role">Toys R Us Marketing Intern</p></div>
+              <span class="job-dates">Jun 2025 – Jul 2025</span>
+            </div>
+            <ul><li>Explored AI implementation to strengthen customer engagement</li><li>Developed interactive, code-based games for the “Day of Play” campaign</li><li>Recorded and edited short-form product videos for digital platforms</li></ul>
+          </li>
+          <li class="job">
+            <div class="job-head">
+              <div><h3>Austin Sol Professional Ultimate Frisbee</h3><p class="job-role">Social Designer and Media Manager</p></div>
+              <span class="job-dates">Jan 2025 – Jul 2025</span>
+            </div>
+            <ul><li>Created long- and short-form video content for social media</li><li>Designed graphics for game day, quarter scores, and player signings</li><li>Captured live atmosphere and updated platforms with real-time content</li></ul>
+          </li>
+          <li class="job">
+            <div class="job-head">
+              <div><h3>Texas State Athletics Promotions Team</h3><p class="job-role">Promotions Team Member</p></div>
+              <span class="job-dates">Aug 2023 – May 2025</span>
+            </div>
+            <ul><li>Collaborated with team members to execute marketing campaigns for athletic events</li><li>Assisted in creating promotional materials</li></ul>
+          </li>
+          <li class="job">
+            <div class="job-head">
+              <div><h3>Camp SkyWay</h3><p class="job-role">Media Coordinator and Head Photographer</p></div>
+              <span class="job-dates">Jun 2024 – Jul 2024</span>
+            </div>
+            <ul><li>Captured and edited daily content of camp life and activities</li><li>Created a structured media plan to ensure full coverage</li></ul>
+          </li>
+          <li class="job">
+            <div class="job-head">
+              <div><h3>PREACHER</h3><p class="job-role">Production Assistant</p></div>
+              <span class="job-dates">Dec 2023 – Apr 2024</span>
+            </div>
+            <ul><li>Assisted with event production for SXSW, holiday parties, and gallery openings</li><li>Supported behind-the-scenes logistics and creative execution</li></ul>
+          </li>
+          <li class="job">
+            <div class="job-head">
+              <div><h3>Texas State Ultimate Club</h3><p class="job-role">Team Photographer & Media Manager</p></div>
+              <span class="job-dates">Oct 2021 – Feb 2024</span>
+            </div>
+            <ul><li>Documented team activities at tournaments, producing and publishing high-quality photos</li><li>Managed social media presence, engaging with followers and coordinating media campaigns</li></ul>
+          </li>
+        </ol>
+        <aside class="exp-side">
+          <div class="exp-card">
+            <h3 class="tags-title">Education</h3>
+            <p><strong>Southern Methodist University</strong><br>MA, Creative Technology<br><span class="job-dates">Aug 2025 – Present</span></p>
+            <p><strong>Texas State University</strong><br>BS, Digital Media Innovation<br>Minor in Pop Culture<br>Cum Laude · Dean's List<br>Extracurricular research in AI generative imaging<br><span class="job-dates">Aug 2021 – May 2025</span></p>
+          </div>
+          <div class="exp-card">
+            <h3 class="tags-title">Certifications</h3>
+            <ul class="plain">
+              <li>Social Media Marketing · Hootsuite</li>
+              <li>AI Marketing · Semrush</li>
+              <li>Content Marketing · HubSpot</li>
+              <li>Building a Brand Your Customers Will Love · LinkedIn</li>
+            </ul>
+          </div>
+          <div class="exp-card">
+            <h3 class="tags-title">Languages</h3>
+            <ul class="plain"><li>ASL (Intermediate)</li></ul>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="contact" class="section contact">
+      <h2>Let's make something</h2>
+      <p>Open to freelance projects, apparel collabs, creative tech roles, and a good conversation.<br>Based in San Marcos, TX.</p>
+      <a class="btn" href="mailto:Peyton.bragg@gmail.com">Peyton.bragg@gmail.com</a>
+      <ul class="socials">
+        <li><a href="https://www.linkedin.com/in/peytonbragg/" target="_blank" rel="noopener">LinkedIn</a></li>
+        <li><a href="resume/Peyton-Bragg-Resume.pdf" target="_blank" rel="noopener">Résumé (PDF)</a></li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    © <span id="year"></span> <span data-artist="name">Your Name</span>
+  </footer>
+
+  <dialog id="lightbox" class="lightbox">
+    <button class="close" aria-label="Close">×</button>
+    <img alt="">
+    <video muted loop playsinline controls hidden></video>
+    <div class="lightbox-caption">
+      <h3></h3>
+      <div class="meta"></div>
+      <p></p>
+    </div>
+  </dialog>
+
+  <script type="module" src="page.js"></script>
+  <script type="module" src="gallery.js"></script>
+</body>
+</html>
