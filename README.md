@@ -1,5 +1,7 @@
 # Peyton Bragg: 3D Studio Portfolio
 
+**Live site: https://peypeybragg.github.io/portfolio/**
+
 A walkable, maximalist 3D portfolio built with Three.js. Visitors step inside a studio that's part tattoo shop, part clubhouse, and explore my work in the room: live code sketches in frames on the wall, apparel on a rail, design work on a photo booth and in posters around the room, and framed shirts. Foster, my black Lab, wanders the studio as an AI tour guide. Below the studio is a classic scrolling page with Work, About and Contact.
 
 ## What's inside
@@ -68,7 +70,7 @@ Keep images around 2000px on the long side (JPG or WebP) so the gallery loads fa
 
 ## Put it online (free)
 - **Netlify Drop**: drag this folder onto https://app.netlify.com/drop
-- **GitHub Pages**: push to a repo, then Settings → Pages → deploy from the main branch
+- **GitHub Pages** (how this site is hosted): every push to `main` redeploys https://peypeybragg.github.io/portfolio/ within a minute or two. Pages only serves static files, so Foster uses his offline brain there.
 - **Vercel**, **Cloudflare Pages**: also work with no config (it's a plain static site)
 
 ## Things to do in the studio
