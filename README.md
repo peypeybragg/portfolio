@@ -4,6 +4,9 @@
 
 A walkable, maximalist 3D portfolio built with Three.js. Visitors step inside a studio that's part tattoo shop, part clubhouse, and explore my work in the room: live code sketches in frames on the wall, apparel on a rail, design work on a photo booth and in posters around the room, and framed shirts. Foster, my black Lab, wanders the studio as an AI tour guide. Below the studio is a classic scrolling page with Work, About and Contact.
 
+## A note from me
+I wanted to create a portfolio that captured my essence. It is full of my favorite things, and features some of my favorite projects. And the best part is that my dog is leading you around! I have really enjoyed this class, and I can't wait to develop this project even more!
+
 ## What's inside
 - **Art wall of live code projects.** My Processing sketches are ported to p5.js and run live inside the picture frames. The featured piece, **PORTAL**, is an interactive patient-data environment. Click it and the full app opens with working sliders, three scenes and sound. **Chromaphone** (a webcam color-to-music piano) and **ColorBlind+** (a colorblind camera aid) also open full-size.
 - **Apparel rail.** Upcycled, free-motion-sewn and sublimation-printed garments, shown as photo cut-outs.
